@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Cierre incondicional de la rama $\epsilon_p = +1$ en Posici\'on I doblemente central con $(\omega_q, \omega_r) = (-1, +1)$ ($c = 1$, Nivel 3)}\\[0.4em]
+\large Teorema \#577 del \'Indice Maestro de MILO (\texttt{cierre\_posI\_doble\_central\_eps\_pos\_c1})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del problema abierto de los cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($9/9$, $+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), el Nivel 3 de MILO ($\omega(E) = 3$) extiende en la Secci\'on 8.8 el m\'etodo de medio \'angulo al r\'egimen \emph{doblemente central} de $c = 1$ ($k_q = b$, $k_r = c$, $1 \le k_p < a$). En Posici\'on I con $(\omega_q, \omega_r) = (-1, +1)$, la reducci\'on m\'odulo $F$ impone $F \mid J$ en la norma $S^2 + J^2 = Q^2$ ($F < Q$), mientras que bajo $\epsilon_p = +1$ (para ambos signos $\omega_p = \pm 1$) la reducci\'on m\'odulo $Q$ impone $Q \mid I_0$ en la norma $R_0^2 + I_0^2 = F^2$ ($Q < F$). En este art\'iculo presentamos y extendemos estructuralmente el \textbf{Teorema \#577} del \'Indice Maestro de MILO (\path{cierre_posI_doble_central_eps_pos_c1}), que cierra dicha contradicci\'on de orden. Certificamos en Lean 4.36.0 + Mathlib cuatro motores complementarios: (i) el lema diof\'antico general de norma pitag\'orica no degenerada ($X^2 + Y^2 = M^2$, $X Y \neq 0$, $0 < M$, $D \mid Y \implies |Y| < M \land D < M$); (ii) el puente diof\'antico completo desde las dos normas hasta \path{False}; (iii) la cota combinada $F Q \mid K \land F Q < W$ de la norma en $W$; y (iv) el testigo primo $(F, Q, W) = (5, 13, 97)$ de la rama superviviente $\epsilon_p = -1$ junto con el contraejemplo degenerado $0^2 + 5^2 = 5^2$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3\times 3$, Nivel 3 ($\omega(E) = 3$), r\'egimen doblemente central ($c = 1$), normas pitag\'oricas acopladas, verificaci\'on formal en Lean 4, Proyecto MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide hallar nueve enteros positivos distintos cuyos cuadrados conformen una matriz $3\times 3$ primitiva con las ocho sumas m\'agicas (tres filas, tres columnas y dos diagonales) iguales a $3 E^2$, donde $E \in \mathbb{Z}_{>0}$ es la ra\'iz central. El problema ha sido investigado desde perspectivas diof\'anticas y de geometr\'ia aritm\'etica por Bremner~\cite{bremner}, Cain~\cite{cain}, Rome y Yamagishi~\cite{romeyamagishi}, y Auel y Singer~\cite{auelsinger}.
+
+En la estratificaci\'on de MILO por el n\'umero de factores primos distintos $\omega(E)$ del centro, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados. En el Nivel 3 ($N_3$, $\omega(E) = 3$), la Secci\'on 8.8 (\path{FORMAL_N3/AuditoriaSeccion8_8.lean}) estudia el r\'egimen \emph{doblemente central} de la rama $c = 1$, donde dos de las tres especiales son centrales ($k_q = b$, $G = Q$; $k_r = c$, $H = W$) y la tercera es no central ($1 \le k_p < a$, $F = p^{2 k_p} < P$).
+
+En Posici\'on I con signos $(\omega_q, \omega_r) = (-1, +1)$ (y sim\'etricamente para orientaci\'on conservada en $r$):
+\begin{enumerate}
+\item La congruencia m\'odulo $F$ derivada de $\omega_r = +1$ fuerza $F \mid K$ y $F \mid J$ en la norma $S^2 + J^2 = Q^2$, lo que exige $F < Q$, mientras que m\'odulo $Q$ fuerza $Q \mid K$, de donde $F Q \mid K$ y $F Q < W$ en $T^2 + K^2 = W^2$.
+\item Si $\epsilon_p = +1$ (para \emph{ambos} signos $\omega_p = \pm 1$), la congruencia $D_0 \equiv \pm D_p \pmod Q$ fuerza $Q \mid I_0$ en la norma $R_0^2 + I_0^2 = F^2$, lo que exige $Q < F$.
+\end{enumerate}
+El \textbf{Teorema \#577} (\path{cierre_posI_doble_central_eps_pos_c1}, l\'ineas 43--45) certifica el cierre final de estas dos desigualdades opuestas.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#577 y su puente diof\'antico.}
+\begin{enumerate}
+\item (\emph{Extracto puro \#577}) Para cualesquiera $F, Q \in \mathbb{Z}$, $F < Q$ y $Q < F$ implican \path{False} (constructivo sobre \path{propext}, \path{Quot.sound}).
+\item (\emph{Puente diof\'antico completo}) Si $0 < F$, $0 < Q$, $S, J, R_0, I_0 \neq 0$, $S^2 + J^2 = Q^2$, $F \mid J$, $R_0^2 + I_0^2 = F^2$ y $Q \mid I_0$, se deduce \path{False}.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#577 y sus cuatro motores cierran incondicionalmente todo el subcaso $\epsilon_p = +1$ (para ambos signos $\omega_p = \pm 1$) en Posici\'on I doblemente central de $c = 1$ con $(\omega_q, \omega_r) = (-1, +1)$, dejando sobrevivir \'unicamente $\epsilon_p = -1$ (sujeto a $F < \min(Q, W)$, $F Q < W$ y $Q < P^2 / F$). Este resultado \emph{no} cierra por s\'i solo la rama $\epsilon_p = -1$ ni el par $(\omega_q, \omega_r) = (-1, -1)$, ni el cierre global de $N_3$, ni el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Motores estructurales y cierre diof\'antico completo}
+
+\subsection{Motor 1 y Motor 2: de normas pitag\'oricas a la contradicci\'on $F < Q < F$}
+
+En una ecuaci\'on pitag\'orica entera no degenerada $X^2 + Y^2 = M^2$ con $X \neq 0$, $Y \neq 0$ y $0 < M$, se tiene $X^2 > 0$, luego $Y^2 < M^2$. Como $|Y| \ge 0$ y $M > 0$, la monoton\'ia del cuadrado sobre $[0, \infty)$ fuerza $|Y| < M$. Si adem\'as un entero $D$ divide a $Y$, entonces $D$ divide a $|Y| > 0$ (ya sea $D \mid Y = |Y|$ si $Y \ge 0$, o $D \mid -Y = |Y|$ si $Y < 0$), de donde $D \le |Y| < M$ (\path{cota_estricta_desde_norma_y_divisor_577}).
+
+Aplicando este motor dos veces (\path{cierre_diofantino_completo_posI_eps_pos_577}):
+\begin{itemize}
+\item sobre $S^2 + J^2 = Q^2$ con $F \mid J$ resulta $F < Q$;
+\item sobre $R_0^2 + I_0^2 = F^2$ con $Q \mid I_0$ resulta $Q < F$;
+\end{itemize}
+y el Teorema \#577 (\path{cierre_posI_doble_central_eps_pos_c1}) cierra inmediatamente ambas desigualdades con \path{False}.
+
+\subsection{Motor 3: divisibilidad combinada y cota $F Q < W$}
+
+En la misma Posici\'on I doblemente central con $\omega_r = +1$, la norma asociada al tercer primo $W$ satisface $T^2 + K^2 = W^2$ ($T, K \neq 0$, $0 < W$) con $F \mid K$, $Q \mid K$ y $\mathrm{IsCoprime}(F, Q)$ (al ser $p$ y $q$ primos distintos). Por coprimalidad, el producto divide a $K$: $F Q \mid K$ (\path{IsCoprime.mul_dvd}), y el Motor 1 aplicado a $D = F Q$ entrega incondicionalmente $F Q < W$ (\path{cota_producto_FQ_lt_W_577}).
+
+\section{Testigo primo de la rama superviviente y necesidad de hip\'otesis}
+
+La verificaci\'on independiente en SymPy (\path{PRUEBAS/verificar_teorema_577_sympy.py}) y el Motor 4 (\path{testigos_rama_superviviente_y_necesidad_577}) exhiben un testigo expl\'icito con tres primos distintos $\equiv 1 \pmod 4$: $(F, Q, W) = (5, 13, 97)$ (Tabla~\ref{tab:testigos577}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.1cm}|p{3.9cm}|p{2.9cm}|p{3.3cm}|}
+\hline
+Ecuaci\'on / condici\'on & Testigo exacto & Divisibilidad & Cota / contraste \\
+\hline
+Norma en $Q$ ($S^2 + J^2 = Q^2$) & $12^2 + 5^2 = 13^2 = 169$ & $F = 5 \mid J = 5$ & $5 < 13$ (cumple) \\
+Norma en $W$ ($T^2 + K^2 = W^2$) & $72^2 + 65^2 = 97^2 = 9\,409$ & $F Q = 65 \mid K = 65$ & $65 < 97$ (cumple) \\
+Norma en $F$ ($R_0^2 + I_0^2 = F^2$) & $R_0, I_0 \in \{3, 4\}$ ($F = 5$) & $Q = 13 \nmid I_0$ & $13 < 5$ imposible \\
+Degeneraci\'on ($R_0 = 0$) & $0^2 + 5^2 = 5^2$ ($F = Q = 5$) & $5 \mid 5$ & $5 \not< 5$ (necesidad de $X \neq 0$) \\
+\hline
+\end{tabular}
+\tablacaption{Testigo primo $(F, Q, W) = (5, 13, 97)$ de la rama superviviente $\epsilon_p = -1$ y necesidad de $X \neq 0$.}
+\label{tab:testigos577}
+\end{center}
+
+Este testigo confirma dos hechos: (1) las condiciones de la rama superviviente $\epsilon_p = -1$ ($F < Q$ y $F Q < W$) son plenamente realizables con primos distintos $\equiv 1 \pmod 4$; y (2) la hip\'otesis de no degeneraci\'on $X \neq 0$ es indispensable para obtener la desigualdad estricta $D < M$ a partir de $X^2 + Y^2 = M^2$.
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La formalizaci\'on consta de dos m\'odulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema577CierrePosIDobleCentral.lean} (extracto puro del Teorema \#577);
+\item \path{Teorema577CierrePosIDobleCentralVerificado.lean} (objetivo Lake con los cuatro motores y el Teorema Maestro).
+\end{itemize}
+Ambos concluyeron con \path{EXIT_CODE = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}. La Tabla~\ref{tab:lean577} resume las declaraciones certificadas y sus axiomas reportados por \path{#print axioms}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.9cm}|p{5.7cm}|p{4.1cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico certificado & Axiomas (\path{#print axioms}) \\
+\hline
+\path{cierre_posI_doble_central_eps_pos_c1} & Teorema \#577 puro: $F < Q \land Q < F \implies \text{False}$ & \path{propext}, \path{Quot.sound} \\
+\path{cota_estricta_desde_norma_y_divisor_577} & Norma pitag\'orica no degenerada + $D \mid Y \implies |Y| < M \land D < M$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{cierre_diofantino_completo_posI_eps_pos_577} & Puente completo desde las dos normas hasta \path{False} & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{cota_producto_FQ_lt_W_577} & Divisibilidad combinada $F Q \mid K$ y cota estricta $F Q < W$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{testigos_rama_superviviente_y_necesidad_577} & Testigo primo $(5, 13, 97)$ y contraejemplo degenerado $0^2 + 5^2 = 5^2$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{teorema_577_maestro} & Conjunci\'on maestra del Teorema \#577 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean 4.36.0 + Mathlib para el Teorema \#577 de MILO.}
+\label{tab:lean577}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain} A. J. Cain, \emph{On the $3\times 3$ magic square of squares problem}, manuscrito t\'ecnico y notas diof\'anticas (2019).
+\bibitem{romeyamagishi} N. Rome y S. Yamagishi, \emph{On the $3\times 3$ magic square of squares}, preimpreso arXiv (2024).
+\bibitem{auelsinger} A. Auel y J. Singer, \emph{Arithmetic geometry of $3\times 3$ magic squares of squares}, notas de investigaci\'on (2025).
+\bibitem{milo577} G. A. Rojas Avil\'es, \emph{M\'odulo formal \path{FORMAL_N3/AuditoriaSeccion8_8.lean}}, l\'ineas 43--45 (Teorema \#577 \path{cierre_posI_doble_central_eps_pos_c1}), Proyecto MILO, 2026.
+\bibitem{demo577} G. A. Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#577 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_577.pdf}, Proyecto MILO, 2026.
+\end{thebibliography}
+
+\end{document}

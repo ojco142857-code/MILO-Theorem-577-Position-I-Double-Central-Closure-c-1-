@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Demostraci\'on completa del Teorema \#577 de MILO: cierre de $\epsilon_p = +1$ en Posici\'on I doblemente central ($c = 1$, Secci\'on 8.8)}}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+En el problema $9/9$ de cuadrados m\'agicos $3\times 3$ de cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), el Nivel 3 de MILO ($\omega(E) = 3$) analiza en la Secci\'on 8.8 (\path{FORMAL_N3/AuditoriaSeccion8_8.lean} y \path{HALLAZGOS/2026-11-27_c1_c2_seccion_8_8_doblemente_central_c1_y_refuerzo_c2.tex}) el r\'egimen \emph{doblemente central} de la rama $c = 1$, caracterizado por $k_q = b$ ($G = Q$), $k_r = c$ ($H = W$) y $1 \le k_p < a$ ($F = p^{2 k_p} < P$), donde $p, q, r$ son tres primos distintos congruentes con $1 \pmod 4$.
+
+En dicho r\'egimen, las magnitudes asociadas a las dos especiales centrales son $D_q = Q |I T + \omega_q R K|$ y $D_r = W |I S + \omega_r R J|$ (sin factor residual), mientras que para la especial no central se tiene
+\[
+D_p = F \bigl|\operatorname{Im}\bigl((R_p + \epsilon_p i I_p)(S + i J)(T + \omega_p i K)\bigr)\bigr|, \qquad (\epsilon_p, \omega_p) \in \{\pm 1\}^2.
+\]
+En Posici\'on I con $(\omega_q, \omega_r) = (-1, +1)$ y $\epsilon_p = +1$ (para ambos signos $\omega_p = \pm 1$), la eliminaci\'on modular en $\mathbb{Z}[i]$ produce simult\'aneamente tres normas pitag\'oricas enteras no degeneradas:
+\[
+S^2 + J^2 = Q^2 \quad (F \mid J), \qquad R_0^2 + I_0^2 = F^2 \quad (Q \mid I_0), \qquad T^2 + K^2 = W^2 \quad (F \mid K,\; Q \mid K).
+\]
+El \textbf{Teorema \#577} (\path{cierre_posI_doble_central_eps_pos_c1}) cierra la contradicci\'on $F < Q \land Q < F$ derivada de las dos primeras normas.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#577 y sus motores estructurales.}
+\begin{itemize}
+\item \textbf{Teorema \#577 (\path{cierre_posI_doble_central_eps_pos_c1}):} Para cualesquiera $F, Q \in \mathbb{Z}$, $F < Q$ y $Q < F$ implican \path{False}.
+\item \textbf{Motor 1 (\path{cota_estricta_desde_norma_y_divisor_577}):} Si $X^2 + Y^2 = M^2$, $X \neq 0$, $Y \neq 0$, $0 < M$ y $D \mid Y$, entonces $|Y| < M$ y $D < M$.
+\item \textbf{Motor 2 (\path{cierre_diofantino_completo_posI_eps_pos_577}):} Bajo $0 < F, Q$, $S, J, R_0, I_0 \neq 0$, $S^2 + J^2 = Q^2$ ($F \mid J$) y $R_0^2 + I_0^2 = F^2$ ($Q \mid I_0$), se deduce \path{False}.
+\item \textbf{Motor 3 (\path{cota_producto_FQ_lt_W_577}):} Bajo $0 < W$, $T, K \neq 0$, $T^2 + K^2 = W^2$, $F \mid K$, $Q \mid K$ y $\mathrm{IsCoprime}(F, Q)$, se deduce $F Q \mid K$ y $F Q < W$.
+\item \textbf{Motor 4 (\path{testigos_rama_superviviente_y_necesidad_577}):} Testigo primo $(F, Q, W) = (5, 13, 97)$ de la rama superviviente $\epsilon_p = -1$ y contraejemplo degenerado $0^2 + 5^2 = 5^2$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on cierra incondicionalmente todo el subcaso $\epsilon_p = +1$ ($\omega_p = \pm 1$) en Posici\'on I doblemente central con $(\omega_q, \omega_r) = (-1, +1)$. Permanecen abiertos el subcaso $\epsilon_p = -1$ (con $F < \min(Q, W)$, $F Q < W$, $Q < P^2 / F$), el par $(\omega_q, \omega_r) = (-1, -1)$, los restantes frentes de $N_3$ y el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Origen aritm\'etico de las divisibilidades $F \mid J$, $Q \mid I_0$ y $F Q \mid K$}
+
+Recordamos con detalle c\'omo surgen las tres relaciones de divisibilidad del r\'egimen doblemente central en Posici\'on I con $(\omega_q, \omega_r) = (-1, +1)$ (Teorema 2 de la Secci\'on 8.8):
+\begin{enumerate}
+\item \emph{Reducci\'on m\'odulo $F$:} Sean $\alpha = S + i J$ (con norma $S^2 + J^2 = Q^2$) y $\beta = T + i K$ (con norma $T^2 + K^2 = W^2$). Como $\omega_r = +1$, la orientaci\'on conservada en el factor $r$ impone $\beta \equiv \sigma_2 W \pmod F$ con $\sigma_2 \in \{\pm 1\}$. Tomando parte imaginaria en $\mathbb{Z}[i]$ se obtiene $F \mid K$ (y como $T, K \neq 0$, resulta $F < W$). Al sustituir $\beta \equiv \sigma_2 W \pmod F$ en la congruencia de acoplamiento $\alpha \beta^2 \equiv \sigma_1 Q W^2 \pmod F$ y cancelar $W^2$ (coprimo con $F$ porque $r \neq p$), resulta
+\[
+\alpha = S + i J \equiv \sigma_1 Q \pmod F \implies F \mid J.
+\]
+\item \emph{Reducci\'on m\'odulo $Q$ para $K$:} An\'alogamente, m\'odulo $Q$ la misma condici\'on $\omega_r = +1$ implica $Q \mid K$. Como $F = p^{2 k_p}$ y $Q = q^{2 b}$ son potencias de primos distintos, $\gcd(F, Q) = 1$, de donde se deduce $F Q \mid K$.
+\item \emph{Reducci\'on m\'odulo $Q$ bajo $\epsilon_p = +1$:} Sea $\phi_q$ la proyecci\'on del anillo gaussiano m\'odulo el factor ideal sobre $Q$. En Posici\'on I, la relaci\'on entre las diagonales da $D_0 \equiv \pm D_p \pmod Q$, mientras que $\phi_q(T + i K)^2 \equiv W^2 \pmod Q$. Cuando $\epsilon_p = +1$ (independientemente del signo $\omega_p \in \{\pm 1\}$), el residual de $p$ no se conjuga, y la congruencia m\'odulo $Q$ colapsa a
+\[
+\phi_q(R_0 + i I_0) \equiv \sigma_3 F \pmod Q \qquad (\sigma_3 \in \{\pm 1\}),
+\]
+donde $R_0^2 + I_0^2 = F^2$ con $R_0 I_0 \neq 0$. Tomando la componente imaginaria se obtiene incondicionalmente $Q \mid I_0$.
+\end{enumerate}
+
+Este encadenamiento reduce el cierre de todo el subcaso $\epsilon_p = +1$ ($\omega_p = \pm 1$) a un teorema puramente diof\'antico sobre las dos normas pitag\'oricas acopladas $S^2 + J^2 = Q^2$ ($F \mid J$) y $R_0^2 + I_0^2 = F^2$ ($Q \mid I_0$), cuya contradicci\'on final ($F < Q$ y $Q < F$) es exactamente el Teorema \#577.
+
+\section{Paso 2: Lema de norma pitag\'orica no degenerada (Motor 1)}
+
+Demostramos ahora el lema general \path{cota_estricta_desde_norma_y_divisor_577}: sean $X, Y, M, D \in \mathbb{Z}$ tales que $X \neq 0$, $Y \neq 0$, $0 < M$, $X^2 + Y^2 = M^2$ y $D \mid Y$.
+\begin{enumerate}
+\item Como $X \neq 0$ en el dominio ordenado $\mathbb{Z}$, su cuadrado es estrictamente positivo: $X^2 > 0$ (\path{sq_pos_of_ne_zero}). Despejando $Y^2$ en $X^2 + Y^2 = M^2$ se obtiene
+\[
+Y^2 = M^2 - X^2 < M^2.
+\]
+\item Afirmamos que $|Y| < M$. En efecto, supongamos por contradicci\'on que $M \le |Y|$. Como $0 < M$, ambos t\'erminos son no negativos ($0 \le M \le |Y|$), y elevando al cuadrado se obtiene
+\[
+M^2 \le |Y|^2 = Y^2,
+\]
+en contradicci\'on directa con $Y^2 < M^2$. Luego $|Y| < M$.
+\item Mostramos a continuaci\'on que $D \mid |Y|$, sin suponer signo alguno sobre $Y$ ni sobre $D$:
+\begin{itemize}
+\item si $0 \le Y$, entonces $|Y| = Y$, y la hip\'otesis $D \mid Y$ da directamente $D \mid |Y|$;
+\item si $Y < 0$, entonces $|Y| = -Y$, y como $D \mid Y$ implica $D \mid (-Y)$ (\path{dvd_neg}), tambi\'en resulta $D \mid |Y|$.
+\end{itemize}
+\item Puesto que $Y \neq 0$, el valor absoluto es estrictamente positivo: $0 < |Y|$ (\path{abs_pos}). Aplicando la monoton\'ia de la divisibilidad sobre enteros positivos (\path{Int.le_of_dvd}) a $D \mid |Y|$ y $0 < |Y|$, se deduce $D \le |Y|$.
+\item Encadenando $D \le |Y|$ con $|Y| < M$ por transitividad (\path{lt_of_le_of_lt}), concluimos
+\[
+|Y| < M \qquad \text{y} \qquad D < M.
+\]
+\end{enumerate}
+
+Obs\'ervese que este argumento es completamente general: no requiere primalidad de $M$ ni de $D$, ni positividad de $D$, ni coprimalidad entre $X$ e $Y$; depende exclusivamente de la no degeneraci\'on $X \neq 0, Y \neq 0$ y de $0 < M$.
+
+\section{Paso 3: Cierre diof\'antico completo mediante el Teorema \#577 (Motor 2)}
+
+Supongamos que existen enteros $F, Q, S, J, R_0, I_0 \in \mathbb{Z}$ satisfaciendo $0 < F$, $0 < Q$, $S \neq 0$, $J \neq 0$, $R_0 \neq 0$, $I_0 \neq 0$,
+\[
+S^2 + J^2 = Q^2 \quad (F \mid J), \qquad R_0^2 + I_0^2 = F^2 \quad (Q \mid I_0).
+\]
+\begin{enumerate}
+\item Aplicando el Paso 2 (Motor 1) a la primera norma con $(X, Y, M, D) = (S, J, Q, F)$ se obtiene
+\[
+|J| < Q \qquad \text{y} \qquad F < Q.
+\]
+\item Aplicando el Paso 2 (Motor 1) a la segunda norma con $(X, Y, M, D) = (R_0, I_0, F, Q)$ se obtiene
+\[
+|I_0| < F \qquad \text{y} \qquad Q < F.
+\]
+\item Invocando el Teorema \#577 (\path{cierre_posI_doble_central_eps_pos_c1}), la asimetr\'ia del orden estricto en $\mathbb{Z}$ hace incompatibles $F < Q$ y $Q < F$, derivando \path{False}.
+\end{enumerate}
+
+Este puente certifica formalmente \path{cierre_diofantino_completo_posI_eps_pos_577}: el cierre de $\epsilon_p = +1$ ($\omega_p = \pm 1$) no es una reducci\'on heur\'istica, sino una imposibilidad diof\'antica absoluta sobre $\mathbb{Z}$.
+
+\section{Paso 4: Divisibilidad combinada y cota estricta $F Q < W$ (Motor 3)}
+
+Consideremos la tercera norma $T^2 + K^2 = W^2$ ($T \neq 0$, $K \neq 0$, $0 < W$) junto con $F \mid K$, $Q \mid K$ y la coprimalidad $\mathrm{IsCoprime}(F, Q)$ (que en el Nivel 3 se cumple autom\'aticamente porque $F = p^{2 k_p}$ y $Q = q^{2 b}$ con primos distintos $p \neq q$).
+
+Por definici\'on de \path{IsCoprime F Q}, existen enteros de B\'ezout $u, v \in \mathbb{Z}$ tales que $u F + v Q = 1$. Escribiendo $K = F k_1$ y $K = Q k_2$ ($k_1, k_2 \in \mathbb{Z}$) y multiplicando la identidad de B\'ezout por $K$:
+\[
+K = (u F + v Q) K = u F (Q k_2) + v Q (F k_1) = F Q (u k_2 + v k_1),
+\]
+lo que prueba $F Q \mid K$ (\path{IsCoprime.mul_dvd}). Aplicando el Paso 2 (Motor 1) con $(X, Y, M, D) = (T, K, W, F Q)$ se deduce
+\[
+|K| < W \qquad \text{y} \qquad F Q < W,
+\]
+completando la demostraci\'on de \path{cota_producto_FQ_lt_W_577}. N\'otese que en el r\'egimen superviviente $\epsilon_p = -1$ esta desigualdad impone una jerarqu\'ia estricta sobre las escalas: como $F \ge 5^2 = 25$ y $Q \ge 13^2 = 169$ en $N_3$ (cuando $p, q \equiv 1 \pmod 4$ son distintos), resulta autom\'aticamente $W > F Q \ge 4\,225$.
+
+\section{Paso 5: Testigo primo $(5, 13, 97)$, mapa de signos y necesidad (Motor 4)}
+
+El script independiente \path{PRUEBAS/verificar_teorema_577_sympy.py} y el Motor 4 (\path{testigos_rama_superviviente_y_necesidad_577}) comprueban con tres primos distintos $\equiv 1 \pmod 4$, $(F, Q, W) = (5, 13, 97)$, que las condiciones de la rama superviviente $\epsilon_p = -1$ ($F \mid J$, $F < Q$, $F Q \mid K$, $F Q < W$) se realizan simult\'aneamente:
+\begin{align*}
+12^2 + 5^2 &= 144 + 25 = 169 = 13^2 & (F = 5 \mid J = 5,\; 5 < 13), \\
+72^2 + 65^2 &= 5\,184 + 4\,225 = 9\,409 = 97^2 & (F Q = 65 \mid K = 65,\; 65 < 97).
+\end{align*}
+En cambio, al examinar la segunda norma $R_0^2 + I_0^2 = F^2 = 25$, las \'unicas soluciones con $R_0, I_0 > 0$ son $(3, 4)$ y $(4, 3)$. En ambas, $I_0 \in \{3, 4\} < 5 < 13 = Q$, lo cual ilustra concretamente por qu\'e $Q \mid I_0$ (forzado por $\epsilon_p = +1$) es incompatible con la primera norma.
+
+Por otro lado, si se relaja la hip\'otesis de no degeneraci\'on $X \neq 0$ en el Motor 1, la terna degenerada $0^2 + 5^2 = 5^2$ ($R_0 = 0$, $I_0 = 5$, $F = Q = 5$) satisface $X^2 + Y^2 = M^2$, $Y \neq 0$, $0 < M$ y $D \mid Y$, pero falla la desigualdad estricta $D < M$ ($5 \not< 5$). Esto certifica que $X \neq 0$ es estrictamente necesaria.
+
+La Tabla~\ref{tab:mapa577} sit\'ua el Teorema \#577 dentro de la clasificaci\'on completa de signos en Posici\'on I doblemente central de la Secci\'on 8.8 (\path{HALLAZGOS/2026-11-27_c1_c2_seccion_8_8_doblemente_central_c1_y_refuerzo_c2.tex}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|l|l|}
+\hline
+$(\omega_q, \omega_r)$ & $\epsilon_p$ & Relaci\'on aritm\'etica clave & Estado en Secci\'on 8.8 \\
+\hline
+$(+1, +1)$ & $\pm 1$ & Corolario Universal (Sec.\ 7.9) & \textbf{Cerrado} \\
+$(-1, +1)$ & $+1$ & $F < Q$ y $Q < F$ (\textbf{Teorema \#577}) & \textbf{Cerrado ($\omega_p = \pm 1$)} \\
+$(-1, +1)$ & $-1$ & $F < \min(Q, W)$, $F Q < W$, $Q < P^2 / F$ & Superviviente \\
+$(-1, -1)$ & $\pm 1$ & $F \mid (J T - S K)$, $F^2 < Q W$ & Superviviente \\
+\hline
+\end{tabular}
+\tablacaption{Clasificaci\'on completa de signos en Posici\'on I doblemente central ($c = 1$, Secci\'on 8.8).}
+\label{tab:mapa577}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal del Teorema \#577 consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+
+\begin{enumerate}
+\item \path{Teorema577CierrePosIDobleCentral.lean}: extracto puro autocontenido de \path{FORMAL_N3/AuditoriaSeccion8_8.lean} (l\'ineas 43--45) que certifica \path{cierre_posI_doble_central_eps_pos_c1} con \path{EXIT_CODE_1 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, sin \path{native_decide} y \'unicamente axiomas constructivos \path{propext}, \path{Quot.sound}.
+\item \path{Teorema577CierrePosIDobleCentralVerificado.lean}: objetivo Lake que importa el m\'odulo \path{Teorema577CierrePosIDobleCentral} junto con imports focalizados de Mathlib (\path{Mathlib.Algebra.Order.Ring.Abs}, \path{Mathlib.Data.Int.Basic}, \path{Mathlib.RingTheory.Coprime.Basic}, \path{Mathlib.Tactic.Linarith}, \path{Mathlib.Tactic.NormNum}, \path{Mathlib.Tactic.NormNum.Prime}, \path{Mathlib.Tactic.Ring}, \path{Lean.Elab.Tactic.Omega}), certificando con \path{EXIT_CODE_2 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}:
+\begin{itemize}
+\item \path{cierre_posI_doble_central_eps_pos_c1}: \path{propext}, \path{Quot.sound};
+\item \path{cota_estricta_desde_norma_y_divisor_577}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{cierre_diofantino_completo_posI_eps_pos_577}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{cota_producto_FQ_lt_W_577}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{testigos_rama_superviviente_y_necesidad_577}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{teorema_577_maestro}: \path{propext}, \path{Classical.choice}, \path{Quot.sound}.
+\end{itemize}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Cierre de alcance.}
+Quedan completamente demostrados y verificados en Lean 4 y SymPy el Teorema \#577 (\path{cierre_posI_doble_central_eps_pos_c1}), su puente diof\'antico completo desde las dos normas pitag\'oricas acopladas, la cota combinada $F Q < W$ y el testigo primo $(5, 13, 97)$ de la rama superviviente. Permanecen abiertos el subcaso $\epsilon_p = -1$, el par $(\omega_q, \omega_r) = (-1, -1)$, los restantes frentes de $N_3$ y el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\end{document}

@@ -1,0 +1,25 @@
+﻿=== REGISTRO DE VERIFICACION FORMAL — TEOREMA #577 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-20 13:06:40
+TOOLCHAIN: leanprover/lean4:v4.36.0 + Mathlib v4.36.0 (serie, LEAN_NUM_THREADS=1, -j 1)
+PAQUETE: Teorema577CierrePosIDobleCentral
+
+--- [1/2] Teorema577CierrePosIDobleCentral.lean ---
+'CuadradosMagicos3x3.Nivel3.cierre_posI_doble_central_eps_pos_c1' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_1: 0
+
+--- [2/2] Teorema577CierrePosIDobleCentralVerificado.lean ---
+'CuadradosMagicos3x3.Nivel3.cierre_posI_doble_central_eps_pos_c1' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.cota_estricta_desde_norma_y_divisor_577' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.cierre_diofantino_completo_posI_eps_pos_577' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.cota_producto_FQ_lt_W_577' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.testigos_rama_superviviente_y_necesidad_577' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.teorema_577_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0
